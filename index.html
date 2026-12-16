@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Communications Analytics Dashboard prototype for Bannerghatta Biological Park">
+  <title>Communications Analytics | Bannerghatta Biological Park</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">BBP</div>
+        <div><strong>Bannerghatta</strong><span>Communications Hub</span></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-section="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-section="social"><span>◉</span> Social Media</button>
+        <button class="nav-link" data-section="campaigns"><span>▤</span> Campaigns</button>
+        <button class="nav-link" data-section="feedback"><span>♡</span> Visitor Feedback</button>
+        <button class="nav-link" data-section="reports"><span>▧</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">i</div><strong>Prototype dashboard</strong><p>Sample data is shown. Upload your own CSV to analyse field data.</p></div>
+        <div class="profile"><div class="avatar">BB</div><div><strong>Park Communications</strong><span>Project workspace</span></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions">
+          <span class="status-dot"></span><span class="live-label">Prototype mode</span>
+          <button class="btn btn-outline" id="uploadTop">＋ Upload data</button>
+        </div>
+      </header>
+
+      <section class="page-section active" id="overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">COMMUNICATION PERFORMANCE</div><h1>Dashboard overview</h1><p>Understand how the park's messages reach and engage the public.</p></div>
+          <div class="heading-actions"><label class="date-label">Period <select id="periodFilter"><option value="all">All available data</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label><button class="btn btn-primary" id="exportBtn">↓ Export CSV</button></div>
+        </div>
+
+        <div class="notice"><span>✦</span><div><strong>Welcome to your communications workspace</strong><p>Figures currently use illustrative sample data. Upload a CSV containing your own records to update the dashboard.</p></div><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Total reach</span><span class="kpi-icon blue">◎</span></div><div class="kpi-value" id="totalReach">25,400</div><div class="kpi-foot"><span class="trend">↗</span> People/accounts reached</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Total engagement</span><span class="kpi-icon purple">♡</span></div><div class="kpi-value" id="totalEngagement">4,250</div><div class="kpi-foot">Likes, comments and shares</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Campaigns tracked</span><span class="kpi-icon orange">▤</span></div><div class="kpi-value" id="campaignCount">12</div><div class="kpi-foot">Communication campaigns</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Feedback received</span><span class="kpi-icon green">✉</span></div><div class="kpi-value" id="feedbackCount">850</div><div class="kpi-foot">Visitor responses recorded</div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel span-2"><div class="panel-heading"><div><h2>Reach over time</h2><p>How many people saw communications</p></div><span class="chart-tag">Monthly</span></div><div class="chart-wrap"><canvas id="reachChart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Platform contribution</h2><p>Reach by channel</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="platformChart"></canvas></div><div class="legend-list" id="platformLegend"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Engagement by platform</h2><p>Likes, comments and shares</p></div></div><div class="chart-wrap"><canvas id="engagementChart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Visitor sentiment</h2><p>Feedback category distribution</p></div></div><div class="sentiment" id="sentimentBars"></div></article>
+        </div>
+      </section>
+
+      <section class="page-section" id="social">
+        <div class="page-heading"><div><div class="eyebrow">CHANNEL INSIGHTS</div><h1>Social media analytics</h1><p>Compare the performance of the park's digital communication channels.</p></div><button class="btn btn-primary" id="socialExport">↓ Export CSV</button></div>
+        <div class="kpi-grid compact"><article class="kpi-card"><div class="kpi-top"><span>Combined reach</span><span class="kpi-icon blue">◎</span></div><div class="kpi-value" id="socialReach">25,400</div><div class="kpi-foot">Across all channels</div></article><article class="kpi-card"><div class="kpi-top"><span>Engagement actions</span><span class="kpi-icon purple">♡</span></div><div class="kpi-value" id="socialEngagement">4,250</div><div class="kpi-foot">Interactions recorded</div></article><article class="kpi-card"><div class="kpi-top"><span>Average engagement rate</span><span class="kpi-icon green">％</span></div><div class="kpi-value" id="engagementRate">16.7%</div><div class="kpi-foot">Engagement ÷ reach</div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Channel comparison</h2><p>Reach and engagement for each communication channel</p></div></div><div class="chart-wrap tall"><canvas id="channelChart"></canvas></div></article>
+        <article class="panel table-panel"><div class="panel-heading"><div><h2>Platform summary</h2><p>Performance totals in the current dataset</p></div></div><div class="table-scroll"><table><thead><tr><th>Platform</th><th>Reach</th><th>Likes</th><th>Comments</th><th>Shares</th><th>Engagement</th></tr></thead><tbody id="platformTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page-section" id="campaigns">
+        <div class="page-heading"><div><div class="eyebrow">CAMPAIGN TRACKING</div><h1>Campaign performance</h1><p>See which public-awareness activities are reaching people.</p></div><button class="btn btn-primary" id="campaignExport">↓ Export CSV</button></div>
+        <div class="kpi-grid compact"><article class="kpi-card"><div class="kpi-top"><span>Campaigns</span><span class="kpi-icon blue">▤</span></div><div class="kpi-value" id="campaignTotal">12</div><div class="kpi-foot">Campaign records</div></article><article class="kpi-card"><div class="kpi-top"><span>Campaign reach</span><span class="kpi-icon purple">◎</span></div><div class="kpi-value" id="campaignReach">25,400</div><div class="kpi-foot">Combined estimated reach</div></article><article class="kpi-card"><div class="kpi-top"><span>Avg. engagement</span><span class="kpi-icon green">↗</span></div><div class="kpi-value" id="campaignAvg">354</div><div class="kpi-foot">Per campaign</div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Campaign reach comparison</h2><p>Illustrative campaign records</p></div></div><div class="chart-wrap tall"><canvas id="campaignChart"></canvas></div></article>
+        <article class="panel table-panel"><div class="panel-heading"><div><h2>Campaign register</h2><p>Campaign name, channel, reach and interactions</p></div></div><div class="table-scroll"><table><thead><tr><th>Campaign</th><th>Channel</th><th>Date</th><th>Reach</th><th>Engagement</th></tr></thead><tbody id="campaignTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page-section" id="feedback">
+        <div class="page-heading"><div><div class="eyebrow">PUBLIC RESPONSE</div><h1>Visitor feedback</h1><p>Understand visitor responses and identify areas for improvement.</p></div><button class="btn btn-primary" id="feedbackExport">↓ Export CSV</button></div>
+        <div class="kpi-grid compact"><article class="kpi-card"><div class="kpi-top"><span>Total responses</span><span class="kpi-icon blue">✉</span></div><div class="kpi-value" id="feedbackTotal">850</div><div class="kpi-foot">Responses in dataset</div></article><article class="kpi-card"><div class="kpi-top"><span>Positive feedback</span><span class="kpi-icon green">＋</span></div><div class="kpi-value" id="positiveFeedback">72%</div><div class="kpi-foot">Positive sentiment</div></article><article class="kpi-card"><div class="kpi-top"><span>Needs attention</span><span class="kpi-icon orange">!</span></div><div class="kpi-value" id="attentionFeedback">8%</div><div class="kpi-foot">Negative sentiment</div></article></div>
+        <div class="content-grid"><article class="panel"><div class="panel-heading"><div><h2>Feedback sentiment</h2><p>Share of positive, neutral and negative responses</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="feedbackChart"></canvas></div></article><article class="panel"><div class="panel-heading"><div><h2>Common feedback topics</h2><p>Illustrative visitor response themes</p></div></div><div class="topic-list" id="topicList"></div></article></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Feedback records</h2><p>Example feedback entries for the prototype</p></div></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Topic</th><th>Sentiment</th><th>Comment</th></tr></thead><tbody id="feedbackTable"></tbody></table></div></article>
+      </section>
+
+      <section class="page-section" id="reports">
+        <div class="page-heading"><div><div class="eyebrow">REPORTING CENTRE</div><h1>Reports</h1><p>Create a printable summary of current communication performance.</p></div><button class="btn btn-primary" id="printReport">▣ Print report</button></div>
+        <article class="panel report-intro"><div class="report-symbol">▧</div><div><h2>Communications performance summary</h2><p>Generate a browser printout or save it as a PDF using your device's print dialog.</p></div></article>
+        <div class="report-grid" id="reportSummary"></div>
+        <article class="panel"><div class="panel-heading"><div><h2>Recommendations to consider</h2><p>Use these prompts when reviewing communication performance.</p></div></div><ul class="recommendations"><li>Compare reach and engagement across platforms to identify channels that work well.</li><li>Review visitor feedback regularly and share recurring concerns with the relevant team.</li><li>Record campaign dates and outcomes consistently so monthly reports can be compared.</li><li>Use verified data and explain any missing or estimated values in official reports.</li></ul></article>
+      </section>
+
+      <footer>Communications Analytics Dashboard <span>•</span> College project prototype <span>•</span> Not an official Bannerghatta Biological Park system</footer>
+    </main>
+  </div>
+
+  <input type="file" id="csvInput" accept=".csv,text/csv" hidden>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
